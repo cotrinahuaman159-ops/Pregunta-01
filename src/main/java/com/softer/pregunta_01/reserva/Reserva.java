@@ -1,5 +1,7 @@
 package com.softer.pregunta_01.reserva;
 
+import java.time.LocalDate;
+
 public class Reserva {
 
     public String validarHabitacion(String habitacion) {
@@ -16,6 +18,14 @@ public class Reserva {
         }
 
         return "Nombre válido";
+    }
+
+    public String validarFecha(LocalDate fecha) {
+        if (fecha == null || !fecha.isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
+        }
+
+        return "Fecha válida";
     }
 
 }
