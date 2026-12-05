@@ -48,7 +48,7 @@ public class ReservaTest {
     }
 
     @Test
-    void debeRegistrarReservaConDatosValidos() {
+    void shouldRegisterReservationWithValidData() {
         Reserva reserva = new Reserva();
 
         String resultado = reserva.validarReserva(

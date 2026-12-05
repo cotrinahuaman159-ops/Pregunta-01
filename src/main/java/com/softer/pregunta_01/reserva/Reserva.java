@@ -33,5 +33,29 @@ public class Reserva {
         return "Fecha válida";
     }
 
+
+    public String validarReserva(String habitacion, String nombre, LocalDate fecha) {
+
+        if (habitacion == null || habitacion.isBlank()
+                || nombre == null || nombre.isBlank()
+                || fecha == null) {
+            return "Debe ingresar los datos requeridos";
+        }
+
+        if (!habitacion.matches("[123][0-9]{2}")) {
+            return "Ingrese una habitación valida";
+        }
+
+        if (!nombre.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{4,}")) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
+        if (!fecha.isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
+        }
+
+        return "El registro ha sido exitoso";
+    }
+
 }
 
