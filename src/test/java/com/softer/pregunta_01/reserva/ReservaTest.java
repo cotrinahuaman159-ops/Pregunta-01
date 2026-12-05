@@ -27,4 +27,15 @@ public class ReservaTest {
         );
     }
 
+    @Test
+    void mustRejectPreviousDateToCurrentDate() {
+        Reserva reserva = new Reserva();
+
+        String resultado = reserva.validarFecha(
+                java.time.LocalDate.now().minusDays(1)
+        );
+
+        assertEquals("Debe ingresar una fecha valida", resultado);
+    }
+
 }
