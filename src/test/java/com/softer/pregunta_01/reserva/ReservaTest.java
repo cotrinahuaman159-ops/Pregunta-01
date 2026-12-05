@@ -38,4 +38,13 @@ public class ReservaTest {
         assertEquals("Debe ingresar una fecha valida", resultado);
     }
 
+    @Test
+    void shouldRejectEmptyRoom() {
+        Reserva reserva = new Reserva();
+
+        String resultado = reserva.validarHabitacion("");
+
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+    }
+
 }
