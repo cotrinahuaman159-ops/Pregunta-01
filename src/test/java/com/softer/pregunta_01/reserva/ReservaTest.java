@@ -14,4 +14,17 @@ public class ReservaTest {
 
         assertEquals("Ingrese una habitación valida", resultado);
     }
+
+    @Test
+    void debeRechazarNombreConMenosDeCuatroCaracteres() {
+        Reserva reserva = new Reserva();
+
+        String resultado = reserva.validarNombre("Ana");
+
+        assertEquals(
+                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                resultado
+        );
+    }
+
 }
