@@ -5,12 +5,17 @@ import java.time.LocalDate;
 public class Reserva {
 
     public String validarHabitacion(String habitacion) {
-        if (habitacion == null || !habitacion.matches("[123][0-9]{2}")) {
+        if (habitacion == null || habitacion.isBlank()) {
+            return "Debe ingresar los datos requeridos";
+        }
+
+        if (!habitacion.matches("[123][0-9]{2}")) {
             return "Ingrese una habitación valida";
         }
 
         return "Habitación válida";
     }
+
 
     public String validarNombre(String nombre) {
         if (nombre == null || !nombre.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{4,}")) {
