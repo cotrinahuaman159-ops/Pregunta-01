@@ -9,5 +9,14 @@ public class Reserva {
 
         return "Habitación válida";
     }
+
+    public String validarNombre(String nombre) {
+        if (nombre == null || !nombre.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{4,}")) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
+        return "Nombre válido";
+    }
+
 }
 

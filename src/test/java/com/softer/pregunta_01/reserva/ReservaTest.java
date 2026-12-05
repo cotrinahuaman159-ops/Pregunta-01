@@ -16,7 +16,7 @@ public class ReservaTest {
     }
 
     @Test
-    void debeRechazarNombreConMenosDeCuatroCaracteres() {
+    void shouldRejectNameWithFewerThanFourCharacters() {
         Reserva reserva = new Reserva();
 
         String resultado = reserva.validarNombre("Ana");
