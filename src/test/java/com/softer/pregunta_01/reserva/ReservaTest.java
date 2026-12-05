@@ -47,4 +47,17 @@ public class ReservaTest {
         assertEquals("Debe ingresar los datos requeridos", resultado);
     }
 
+    @Test
+    void debeRegistrarReservaConDatosValidos() {
+        Reserva reserva = new Reserva();
+
+        String resultado = reserva.validarReserva(
+                "101",
+                "Carlos",
+                java.time.LocalDate.now().plusDays(1)
+        );
+
+        assertEquals("El registro ha sido exitoso", resultado);
+    }
+
 }
